@@ -28,6 +28,19 @@ NAC Wave 4 déjà rooté avec `open-my-nac`.
 
 ---
 
+## Télécharger la version prête à l'emploi (GitHub Releases)
+
+Si vous souhaitez simplement utiliser l'application sans la compiler :
+
+1. Ouvrez la page **[Releases](https://github.com/smeukinou/OpenMyNacWider/releases)** du dépôt GitHub (accessible aussi depuis la section **Releases** dans la colonne de droite sur GitHub).
+2. Dans la dernière version (*Latest*), téléchargez l'archive `OpenMyNacWider-Windows-v<version>.zip` (et éventuellement `SHA256SUMS.txt` pour vérifier l'empreinte avec `Get-FileHash`).
+3. Décompressez tout le contenu de l'archive sur votre PC en conservant `OpenMyNacWider.exe` et `augmented-nac-wave4.nacpack` dans le même dossier.
+4. Connectez votre PC au réseau du NAC (`192.168.4.2` sur le Wi-Fi de la carte `open-my-nac`, ou l'adresse IP du NAC sur votre réseau domestique), puis lancez `OpenMyNacWider.exe`.
+
+> **Mettre à jour uniquement le pack** : le fichier `augmented-nac-wave4.nacpack` est aussi publié séparément dans les fichiers (*Assets*) de chaque release. Il suffit de remplacer le `.nacpack` à côté de `OpenMyNacWider.exe` (ou de le sélectionner dans **Réglages → Choisir un fichier `.nacpack`…**).
+
+---
+
 ## Arborescence du dépôt
 
 ```text
