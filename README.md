@@ -4,6 +4,168 @@
 
 <h1 align="center">OpenMyNacWider</h1>
 
+<p align="center">
+  <strong><a href="#english">🇬🇧 English</a></strong> · <a href="#francais">🇫🇷 Français</a>
+</p>
+
+---
+
+<a id="english"></a>
+
+Desktop application (Windows / macOS, Tauri 2 + Rust) to install, configure,
+update, and uninstall
+[AugmentedNacWave4](https://github.com/smeukinou/AugmentedNacWave4) enhancements
+on a PSA NAC Wave 4 already rooted with `open-my-nac`.
+
+- **Multilingual EN / FR** (application + manifests, automatic detection based on system language, instant switching via the flags in the header)
+- **Declarative manifests** in `pack/manifests/` (icons, descriptions, dates, system and inter-module prerequisites, detection, operations)
+- **100% local externalized pack**: distributed in a single `augmented-nac-wave4.nacpack` file automatically loaded from the current directory or next to the executable, or manually selected via the file picker (remote updates are currently disabled)
+- **Persistent data on the NAC** stored in `/Data/mnt-wt/open-my-nac-wider` (temporary files, locks, and operation logs kept in RAM in `/tmp/open-my-nac-wider` to preserve flash memory)
+
+---
+
+## Preview
+
+<p align="center">
+  <img src="screenshots/shot2.png" alt="OpenMyNacWider main modules view" width="760">
+</p>
+
+<p align="center">
+  <img src="screenshots/shot1.png" alt="Module settings in OpenMyNacWider" width="760">
+</p>
+
+---
+
+## Download Ready-to-Use Release (GitHub Releases)
+
+If you simply want to use the application without building it from source:
+
+1. Open the **[Releases](https://github.com/smeukinou/OpenMyNacWider/releases)** page of the GitHub repository (also accessible from the **Releases** section in the right sidebar on GitHub).
+2. Under the latest release (*Latest*), download the `OpenMyNacWider-Windows-v<version>.zip` archive (and optionally `SHA256SUMS.txt` to verify the checksum with `Get-FileHash`).
+3. Extract the entire archive on your PC, keeping `OpenMyNacWider.exe` and `augmented-nac-wave4.nacpack` in the same folder.
+4. Connect your PC to the NAC network (`192.168.4.2` on the `open-my-nac` board Wi-Fi, or the NAC's IP address on your home network), then launch `OpenMyNacWider.exe`.
+
+> **Updating only the pack**: the `augmented-nac-wave4.nacpack` file is also published separately in the **Assets** of each release. Simply replace the `.nacpack` file next to `OpenMyNacWider.exe` (or select it in **Settings → Choose a `.nacpack` file…**).
+
+---
+
+## Repository Structure
+
+```text
+open-my-nac-wider/
+├── pack/          # AugmentedNacWave4 manifests + .nacpack builder (no Rust required)
+├── desktop/       # Tauri desktop application (src-tauri/, ui/, runner/job.sh)
+└── tools/         # Release ZIP + SHA256SUMS.txt generator
+```
+
+---
+
+## Prerequisites
+
+- **Node.js ≥ 18** (no `npm` dependencies to install) — to build the `.nacpack` and the release ZIP
+- **Stable Rust** + Tauri 2 prerequisites — only required to compile the desktop application
+- **OpenSSH** (`ssh`, `ssh-keygen`, included by default on Windows 10/11 and macOS) — to run the application
+
+---
+
+## 1. Rebuild or Update the `.nacpack` Pack
+
+> No recompilation of the desktop application is required to update AugmentedNacWave4.
+
+```powershell
+# Rebuild from the commit pinned in pack/manifests/pack.json
+node pack/build_pack.mjs
+
+# Automatically fetch the latest commit from smeukinou/AugmentedNacWave4 and rebuild
+node pack/build_pack.mjs --latest
+
+# Rebuild from a specific GitHub commit
+node pack/build_pack.mjs --commit <sha>
+
+# Rebuild from a local clone of AugmentedNacWave4 (offline)
+node pack/build_pack.mjs --local C:\path\to\AugmentedNacWave4
+
+# Optional: copy the .nacpack directly next to the release executable
+node pack/build_pack.mjs --sync-dir desktop/src-tauri/target/release
+```
+
+Generated file: `pack/dist/augmented-nac-wave4.nacpack`.
+
+---
+
+## 2. Run, Test, and Rebuild the Desktop Application
+
+```powershell
+# Run in development mode (automatically loads pack/dist/augmented-nac-wave4.nacpack)
+cd desktop/src-tauri
+cargo run
+
+# Run Rust unit tests
+cd desktop/src-tauri
+cargo test
+
+# Build the release executable (desktop/src-tauri/target/release/OpenMyNacWider.exe)
+cd desktop/src-tauri
+cargo build --release
+```
+
+---
+
+## 3. Generate the Release ZIP
+
+From the repository root:
+
+```powershell
+# Assemble the ZIP from the already-built .nacpack and exe (builds whatever is missing)
+node tools/build_release_zip.mjs
+
+# Rebuild everything at once (pack + release exe + ZIP)
+node tools/build_release_zip.mjs --all
+
+# Fetch the latest AugmentedNacWave4, rebuild the pack, and regenerate the ZIP
+node tools/build_release_zip.mjs --latest
+
+# Rebuild only the pack or only the exe before zipping
+node tools/build_release_zip.mjs --build-pack
+node tools/build_release_zip.mjs --build-exe
+```
+
+Files generated in `release/` (ready to distribute or publish on GitHub Releases):
+- `release/OpenMyNacWider-Windows-v<version>.zip` — contains `OpenMyNacWider.exe`, `augmented-nac-wave4.nacpack`, and `README.txt` (FR/EN)
+- `release/augmented-nac-wave4.nacpack` — standalone copy for direct updates from the application
+- `release/SHA256SUMS.txt` — SHA-256 checksums
+
+---
+
+## 4. Local Distribution & Icons
+
+- **Loading the pack**: place `augmented-nac-wave4.nacpack` in the current directory or next to `OpenMyNacWider.exe` (automatically loaded on startup), or click **Choose a `.nacpack` file…** in **Settings** to import a file from another location. *(Online updates via GitHub Releases are currently disabled.)*
+- **Regenerate icons from `wider.png`**:
+  ```powershell
+  node tools/generate_icons.mjs
+  ```
+
+---
+
+## 5. Add or Modify a Module in `pack/manifests/`
+
+- Main manifest: `pack/manifests/pack.json` (`languages: ["fr", "en"]`, `modules` list, global `prerequisites`).
+- Sub-module manifests: `pack/manifests/modules/<id>/manifest.json` (and any specific scripts in `files/`).
+- All text fields use the symmetric `{ "fr": "...", "en": "..." }` format. `node pack/build_pack.mjs` automatically validates that no translation is missing before generating the `.nacpack`.
+
+Detailed technical documentation:
+- [docs/manifests.md](docs/manifests.md) — full manifest format, `LocalizedText`, prerequisites, detection, `verify` auto-adoption, and `.nacpack` structure
+- [docs/nac-architecture.md](docs/nac-architecture.md) — how `job.sh` works, RAM (`/tmp`) vs. Flash (`/Data/mnt-wt/open-my-nac-wider/`) separation, and persisted files
+- [desktop/README.md](desktop/README.md) — Tauri desktop application details
+
+---
+
+<a id="francais"></a>
+
+<p align="center">
+  <a href="#english">🇬🇧 English</a> · <strong>🇫🇷 Français</strong>
+</p>
+
 Application desktop (Windows / macOS, Tauri 2 + Rust) pour installer, configurer,
 mettre à jour et désinstaller les améliorations
 [AugmentedNacWave4](https://github.com/smeukinou/AugmentedNacWave4) sur un PSA
