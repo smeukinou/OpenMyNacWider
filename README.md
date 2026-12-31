@@ -15,7 +15,7 @@
 Desktop application (Windows / macOS, Tauri 2 + Rust) to install, configure,
 update, and uninstall
 [AugmentedNacWave4](https://github.com/smeukinou/AugmentedNacWave4) enhancements
-on a PSA NAC Wave 4 already rooted with [`open-my-nac`](https://github.com/vlud/open-my-nac) by **vlud**.
+on a PSA NAC Wave 4 already rooted with [`open-my-nac`](https://github.com/ludwig-v/open-my-nac) by **vlud**.
 
 - **Multilingual EN / FR** (application + manifests, automatic detection based on system language, instant switching via the flags in the header)
 - **Declarative manifests** in `pack/manifests/` (icons, descriptions, dates, system and inter-module prerequisites, detection, operations)
@@ -62,7 +62,7 @@ open-my-nac-wider/
 
 ## Prerequisites
 
-- **Rooted NAC Wave 4**: your NAC must already be rooted with SSH access enabled using **[open-my-nac](https://github.com/vlud/open-my-nac)** by **vlud**.
+- **Rooted NAC Wave 4**: your NAC must already be rooted with SSH access enabled using **[open-my-nac](https://github.com/ludwig-v/open-my-nac)** by **vlud**.
 - **Node.js ≥ 18** (no `npm` dependencies to install) — to build the `.nacpack` and the release ZIP
 - **Stable Rust** + Tauri 2 prerequisites — only required to compile the desktop application
 - **OpenSSH** (`ssh`, `ssh-keygen`, included by default on Windows 10/11 and macOS) — to run the application
@@ -172,7 +172,7 @@ Detailed technical documentation:
 Application desktop (Windows / macOS, Tauri 2 + Rust) pour installer, configurer,
 mettre à jour et désinstaller les améliorations
 [AugmentedNacWave4](https://github.com/smeukinou/AugmentedNacWave4) sur un PSA
-NAC Wave 4 déjà rooté avec [`open-my-nac`](https://github.com/vlud/open-my-nac) de **vlud**.
+NAC Wave 4 déjà rooté avec [`open-my-nac`](https://github.com/ludwig-v/open-my-nac) de **vlud**.
 
 - **Multilingue FR / EN** (application + manifests, détection automatique selon la langue du système, changement instantané via les drapeaux dans l'en-tête)
 - **Manifests déclaratifs** dans `pack/manifests/` (icônes, descriptions, dates, prérequis système et inter-modules, détection, opérations)
@@ -219,7 +219,7 @@ open-my-nac-wider/
 
 ## Prérequis
 
-- **NAC Wave 4 rooté** : votre NAC doit déjà avoir été rooté (avec accès SSH actif) à l'aide de **[open-my-nac](https://github.com/vlud/open-my-nac)** de **vlud**.
+- **NAC Wave 4 rooté** : votre NAC doit déjà avoir été rooté (avec accès SSH actif) à l'aide de **[open-my-nac](https://github.com/ludwig-v/open-my-nac)** de **vlud**.
 - **Node.js ≥ 18** (aucune dépendance `npm` à installer) — pour construire le `.nacpack` et le ZIP de release
 - **Rust stable** + prérequis Tauri 2 — uniquement pour compiler l'application desktop
 - **OpenSSH** (`ssh`, `ssh-keygen`, inclus par défaut sur Windows 10/11 et macOS) — pour exécuter l'application
