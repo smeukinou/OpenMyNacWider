@@ -5,7 +5,7 @@
 <h1 align="center">OpenMyNacWider</h1>
 
 <p align="center">
-  <strong><a href="#english">🇬🇧 English</a></strong> · <a href="#francais">🇫🇷 Français</a>
+  <strong><a href="#english">🇬🇧 English</a></strong> · <a href="#francais">🇫🇷 Français</a> · <a href="https://ko-fi.com/smeukinou">☕ Support on Ko-fi</a>
 </p>
 
 ---
@@ -166,7 +166,7 @@ Detailed technical documentation:
 <a id="francais"></a>
 
 <p align="center">
-  <a href="#english">🇬🇧 English</a> · <strong>🇫🇷 Français</strong>
+  <a href="#english">🇬🇧 English</a> · <strong>🇫🇷 Français</strong> · <a href="https://ko-fi.com/smeukinou">☕ Soutenir sur Ko-fi</a>
 </p>
 
 Application desktop (Windows / macOS, Tauri 2 + Rust) pour installer, configurer,
